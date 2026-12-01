@@ -142,7 +142,6 @@ const productCard = (product) => `
       </div>
     </div>
     <div class="product-info">
-      <span class="product-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.7L19 10l-4.8 2.3L12 17l-2.2-4.7L5 10l4.8-2.3L12 3z"/></svg></span>
       <h3>${product.name}</h3>
       <p>${product.description}</p>
       <div class="price-row"><span class="old-price">${product.originalPrice}</span><strong>${product.sellingPrice}</strong></div>
