@@ -1,6 +1,6 @@
 import './style.css'
 
-const WHATSAPP_NUMBER = '923101300510'
+const WHATSAPP_NUMBER = '923162308034'
 
 const products = [
   {
@@ -25,7 +25,7 @@ const products = [
     icon: '👀',
     description: 'Keep your special memories close to your heart with a unique customized eyes photo design.',
     features: ['Customized eyes photo design', 'Beautiful and unique look', 'Comes with an elegant gift box', 'Perfect for gifting someone special'],
-    images: ['/pictures/2/e.jpeg','/pictures/2/f.jpeg','/pictures/2/g.jpeg','/pictures/2/h.jpg']
+    images: ['/pictures/2/h.jpg','/pictures/2/f.jpeg','/pictures/2/g.jpeg','/pictures/2/e.jpeg']
   },
   {
     id: 3,
@@ -61,7 +61,7 @@ const products = [
     icon: '☕',
     description: 'Turn your favourite memories into something you can enjoy every day.',
     features: ['Personalized birthday mugs', 'Birthday calendar mugs', 'Couple photo mugs', 'Customized name mugs', 'Anniversary & special date mugs', 'Memory photo mugs'],
-    images: ['/pictures/5/q.jpeg','/pictures/5/r.jpeg','/pictures/5/t.jpeg','/pictures/5/U.jpg']
+    images: ['/pictures/5/U.jpg','/pictures/5/r.jpeg','/pictures/5/t.jpeg','/pictures/5/q.jpeg']
   },
   {
     id: 6,
@@ -73,7 +73,55 @@ const products = [
     icon: '✨',
     description: 'Wear your name or someone special’s name with our beautiful customized necklaces.',
     features: ['Custom name necklaces', 'Arabic name necklaces', 'English name necklaces', 'Personalized date necklaces', 'Gold & silver finish options'],
-    images: ['/pictures/6/v.jpeg','/pictures/6/w.jpeg','/pictures/6/x.jpeg','/pictures/6/y.jpeg']
+    images: ['/pictures/6/y.jpeg','/pictures/6/w.jpeg','/pictures/6/x.jpeg','/pictures/6/v.jpeg']
+  },
+  {
+    id: 7,
+    name: 'Customized Name Challa',
+    shortName: 'Name Challa',
+    originalPrice: 'Price on request',
+    sellingPrice: 'Price on request',
+    saving: 'Personalized',
+    icon: '💝',
+    description: 'Carry your name in style with a beautiful customized Challa!',
+    features: ['Customized with your own name', 'Available sizes: 16–20', 'Available colours: Black, Silver & Golden', 'Comes with a beautiful gift box', 'Perfect for personal use and gifting'],
+    images: ['/pictures/A/10.jpeg','/pictures/A/12.jpeg','/pictures/A/11.jpeg','/pictures/A/9.jpeg']
+  },
+  {
+    id: 8,
+    name: 'Customized Name Pens',
+    shortName: 'Name Pens',
+    originalPrice: 'Rs. 600',
+    sellingPrice: 'Rs. 380',
+    saving: 'Save Rs. 220',
+    icon: '🖊️',
+    description: 'Make your writing special with a stylish pen customized with your own name!',
+    features: ['Personalized name printing', 'Stylish and premium designs', 'Different colours and styles available', 'Comes with a customized gift box', 'Perfect for personal use and gifting'],
+    images: ['/pictures/B/5.jpeg','/pictures/B/6.jpeg','/pictures/B/7.jpeg','/pictures/B/8.jpeg']
+  },
+  {
+    id: 9,
+    name: 'Customized Mobile Covers',
+    shortName: 'Mobile Covers',
+    originalPrice: 'Rs. 2,000',
+    sellingPrice: 'Rs. 1,300',
+    saving: 'Save Rs. 700',
+    icon: '📱',
+    description: 'Give your phone a unique look with a customized cover made just for you!',
+    features: ['Customized designs of your choice', 'Personalized name and photo options', 'Available for all mobile models', 'Stylish and attractive designs', 'Perfect for everyday use and gifting'],
+    images: ['/pictures/C/1.jpeg','/pictures/C/2.jpeg','/pictures/C/3.jpeg','/pictures/C/4.jpeg']
+  },
+  {
+    id: 10,
+    name: 'Customize Baby Bracelet',
+    shortName: 'Baby Bracelet',
+    originalPrice: 'Rs. 1,000',
+    sellingPrice: 'Rs. 500',
+    saving: 'Save Rs. 500',
+    icon: '😎',
+    description: 'A cute customized baby bracelet in beautiful golden colour.',
+    features: ['Golden colour', 'Custom baby bracelet', 'Beautiful and elegant design', 'Perfect as a personalized gift'],
+    images: ['/pictures/D/10.jpeg','/pictures/D/20.jpeg','/pictures/D/30.jpeg','/pictures/D/40.jpeg']
   }
 ]
 
@@ -110,35 +158,42 @@ const productCard = (product) => `
 document.querySelector('#app').innerHTML = `
   <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
   <header class="header">
-    <a class="brand" href="#home" aria-label="DO Collections home"><span class="brand-mark">D</span><span>DO COLLECTIONS</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Account</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#home" aria-label="DO Official home"><span class="brand-mark brand-logo"><img src="/logo.jpeg" alt="DO Official logo"></span><span class="brand-text">DO OFFICIAL<small>Ayan Ahmed • Business Owner</small></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#accounts">Account</a><a href="#contact">Contact</a></nav>
     <a class="cart" href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Open WhatsApp order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 9H6.2M10 20h.01M17 20h.01"/></svg></a>
   </header>
 
   <main>
     <section class="hero-section" id="home">
       <div class="hero-copy">
-        <span class="eyebrow">CUSTOMIZED GIFTS • PERSONALIZED ACCESSORIES</span>
-        <h1>Make It Personal <em>❤️</em></h1>
-        <h2>Gifts Made Special, Just for You!</h2>
-        <p>Thoughtful customized gifts, personalized accessories and beautiful memories made just the way you love.</p>
-        <a class="hero-button" href="#shop">Explore gifts <span>→</span></a>
+        <span class="sale-kicker">LIMITED TIME COLLECTION</span>
+        <div class="sale-copy" aria-label="Sale"><span>S</span><strong>AL</strong><span>E</span></div>
+        <p class="sale-description">Thoughtful gifts, beautiful memories and personalized picks — made especially for you.</p>
+        <a class="hero-button" href="#shop">Explore all gifts <span>→</span></a>
       </div>
-      <div class="hero-art"><div class="hero-circle"></div><img src="/pictures/1/a.jpeg" alt="Customized personalized gift"><div class="hero-badge"><strong>6</strong><span>special<br>collections</span></div></div>
+      <div class="hero-art"><div class="hero-circle"></div><div class="gift-combo"><img class="combo-main" src="/pictures/1/a.jpeg" alt="Customized first year frame"><img class="combo-small" src="/pictures/D/10.jpeg" alt="Customize baby bracelet"></div><div class="hero-badge"><strong>SALE</strong><span>BIG<br>OFFERS</span></div></div>
     </section>
 
-    <section class="trust-strip" aria-label="Store benefits"><div><b>♡</b><span><strong>Made personal</strong><small>Customised for you</small></span></div><div><b>🎁</b><span><strong>Gift ready</strong><small>Beautiful packaging</small></span></div><div><b>✓</b><span><strong>WhatsApp order</strong><small>Quick assistance</small></span></div></section>
+    <section class="sale-strip" aria-label="Sale"><span>SALE</span><b>•</b><span>SALE</span><b>•</b><span>SALE</span><b>•</b><strong>Special offers on personalized gifts</strong></section>
 
     <section class="shop" id="shop">
       <div class="shop-heading"><span class="eyebrow">OUR COLLECTION</span><h2>Something special for every moment</h2></div>
       <div class="carousel product-grid">${products.map(productCard).join('')}</div>
     </section>
 
-    <section class="about-section" id="about"><span class="eyebrow">OUR STORY</span><h2>Customized Gifts • Personalized Accessories • Beautiful Memories</h2><p>DO Collections creates meaningful products that turn names, dates and favourite moments into gifts worth remembering.</p></section>
+    <section class="about-section" id="about"><span class="eyebrow">OUR STORY</span><h2>Customized Gifts • Personalized Accessories • Beautiful Memories</h2><p>DO Official creates meaningful products that turn names, dates and favourite moments into gifts worth remembering.</p></section>
   </main>
 
-  <footer id="contact"><div class="footer-brand"><div class="brand"><span class="brand-mark">D</span><span>DO COLLECTIONS</span></div><p>Make every day feel special.</p></div><div class="footer-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a></div><a class="whatsapp-footer" href="https://wa.me/${WHATSAPP_NUMBER}?text=Hello!%20I%20want%20to%20know%20more%20about%20your%20products." target="_blank" rel="noopener">Chat with us <span>↗</span></a></footer>
-  <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span>Home</a><a href="#shop"><span>◇</span>Shop</a><a href="#about"><span>♡</span>About</a><a href="#contact"><span>♙</span>Account</a><a href="#contact"><span>◎</span>Contact</a></nav>
+  <footer id="contact">
+    <div class="footer-main">
+      <div class="footer-brand"><div class="brand"><span class="brand-mark brand-logo"><img src="/logo.jpeg" alt="DO Official logo"></span><span class="brand-text">DO OFFICIAL<small>Ayan Ahmed • Business Owner</small></span></div><p>Customized gifts made special, just for you.</p></div>
+      <div class="footer-column"><h3>Quick Links</h3><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a></div>
+      <div class="footer-column" id="accounts"><h3>Accounts</h3><a href="https://www.instagram.com/digitalonlevon.official?utm_source=qr&fqnt=YnJzOHVqNXpxdXZl" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.tiktok.com/@digitalonlevonofficial?_r=1&_t=ZS-9Bs9yW3ns4Q" target="_blank" rel="noopener">TikTok ↗</a></div>
+      <div class="footer-column"><h3>Contact</h3><a href="https://wa.me/923162308034" target="_blank" rel="noopener">+92 316 2308034</a><span>DO Official</span></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 DO Official. All Rights Reserved.</p><p>Designed &amp; Developed by <a href="https://github.com/Raza0043" target="_blank" rel="noopener">Muhammad Ali Raza</a></p></div>
+  </footer>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span>Home</a><a href="#shop"><span>◇</span>Shop</a><a href="#about"><span>♡</span>About</a><a href="#accounts"><span>♙</span>Account</a><a href="#contact"><span>◎</span>Contact</a></nav>
   <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-panel"><button class="modal-close" type="button" data-close-modal aria-label="Close">×</button><div id="modalContent"></div></div></div>`
 
 const modal = document.querySelector('#productModal')
