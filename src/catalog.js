@@ -134,16 +134,12 @@ const productCard = (product) => `
   <article class="product-card" data-product-id="${product.id}">
     <div class="product-media">
       <span class="discount">${product.saving}</span>
-      <div class="card-carousel" aria-label="${product.name} photo carousel">
-        ${product.images.map((image, index) => `
-          <button class="card-image product-open" type="button" data-product-id="${product.id}" aria-label="View ${product.name} photo ${index + 1}">
-            <img src="${image}" alt="${product.name} photo ${index + 1}" loading="lazy">
-          </button>`).join('')}
+      <div class="card-carousel" aria-label="${product.name} designs">
+        ${product.images.map((image, index) => `<div class="card-image"><img src="${image}" alt="${product.name} design ${index + 1}" loading="lazy" decoding="async"></div>`).join('')}
       </div>
     </div>
     <div class="product-info">
       <h3>${product.name}</h3>
-      <p>${product.description}</p>
       <div class="price-row"><span class="old-price">${product.originalPrice}</span><strong>${product.sellingPrice}</strong></div>
       <div class="card-actions">
         <a class="order-btn" href="${whatsappLink(product)}" target="_blank" rel="noopener" aria-label="Order ${product.name} on WhatsApp">
@@ -168,15 +164,23 @@ document.querySelector('#app').innerHTML = `
         <span class="sale-kicker">LIMITED TIME COLLECTION</span>
         <div class="sale-copy" aria-label="Sale"><span>S</span><strong>AL</strong><span>E</span></div>
         <p class="sale-description">Thoughtful gifts, beautiful memories and personalized picks — made especially for you.</p>
-        <a class="hero-button" href="#shop">Explore all gifts <span>→</span></a>
       </div>
-      <div class="hero-art"><div class="hero-circle"></div><div class="gift-combo"><img class="combo-main" src="/pictures/1/a.jpeg" alt="Customized first year frame"><img class="combo-small" src="/pictures/D/10.jpeg" alt="Customize baby bracelet"></div><div class="hero-badge"><strong>SALE</strong><span>BIG<br>OFFERS</span></div></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-photo"></div>
+        <span class="petal petal-one"></span><span class="petal petal-two"></span><span class="petal petal-three"></span><span class="petal petal-four"></span>
+        <div class="hero-badge"><strong>SALE</strong><span>BIG<br>OFFERS</span></div>
+      </div>
     </section>
 
-    <section class="sale-strip" aria-label="Sale"><span>SALE</span><b>•</b><span>SALE</span><b>•</b><span>SALE</span><b>•</b><strong>Special offers on personalized gifts</strong></section>
+    <section class="sale-strip" aria-label="Sale">
+      <div class="sale-track">
+        <div class="sale-set"><span>SALE</span><b>•</b><span>SALE</span><b>•</b><span>SALE</span><b>•</b><strong>Special offers on personalized gifts</strong></div>
+        <div class="sale-set" aria-hidden="true"><span>SALE</span><b>•</b><span>SALE</span><b>•</b><span>SALE</span><b>•</b><strong>Special offers on personalized gifts</strong></div>
+      </div>
+    </section>
 
     <section class="shop" id="shop">
-      <div class="shop-heading"><span class="eyebrow">OUR COLLECTION</span><h2>Something special for every moment</h2></div>
+      <div class="shop-heading"><span class="eyebrow">OUR COLLECTION</span></div>
       <div class="carousel product-grid">${products.map(productCard).join('')}</div>
     </section>
 
@@ -191,50 +195,60 @@ document.querySelector('#app').innerHTML = `
       <div class="footer-column"><h3>Contact</h3><a href="https://wa.me/923162308034" target="_blank" rel="noopener">+92 316 2308034</a><span>DO Official</span></div>
     </div>
     <div class="footer-bottom"><p>© 2026 DO Official. All Rights Reserved.</p><p>Designed &amp; Developed by <a href="https://github.com/Raza0043" target="_blank" rel="noopener">Muhammad Ali Raza</a></p></div>
-  </footer>
-  <nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="#home"><span>⌂</span>Home</a><a href="#shop"><span>◇</span>Shop</a><a href="#about"><span>♡</span>About</a><a href="#accounts"><span>♙</span>Account</a><a href="#contact"><span>◎</span>Contact</a></nav>
-  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-panel"><button class="modal-close" type="button" data-close-modal aria-label="Close">×</button><div id="modalContent"></div></div></div>`
+  </footer>`
 
-const modal = document.querySelector('#productModal')
-const modalContent = document.querySelector('#modalContent')
+document.querySelectorAll('.product-grid .card-carousel').forEach((carousel) => {
+  const slides = carousel.querySelectorAll('.card-image')
+  if (slides.length < 2) return
 
-function openProduct(productId) {
-  const product = products.find(item => item.id === Number(productId))
-  if (!product) return
-  modalContent.innerHTML = `
-    <div class="modal-gallery"><div class="modal-main"><img id="modalMainImage" src="${product.images[0]}" alt="${product.name}"></div><div class="modal-thumbs">${product.images.map((image, index) => `<button type="button" data-modal-image="${image}" class="${index === 0 ? 'active' : ''}" aria-label="View photo ${index + 1}"><img src="${image}" alt="${product.name} photo ${index + 1}"></button>`).join('')}</div></div>
-    <div class="modal-details"><span class="eyebrow">PERSONALIZED GIFT • ${product.icon}</span><h2>${product.name}</h2><p class="modal-description">${product.description}</p><ul>${product.features.map(feature => `<li>${feature}</li>`).join('')}</ul><div class="modal-price"><span class="old-price">${product.originalPrice}</span><strong>${product.sellingPrice}</strong><span class="saving-badge">${product.saving}</span></div><a class="modal-order" href="${whatsappLink(product)}" target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a></div>`
-  modal.classList.add('open')
-  modal.setAttribute('aria-hidden', 'false')
-  document.body.classList.add('modal-open')
-}
+  let index = 0
+  let timer
 
-function closeProduct() {
-  modal.classList.remove('open')
-  modal.setAttribute('aria-hidden', 'true')
-  document.body.classList.remove('modal-open')
-}
-
-document.addEventListener('click', (event) => {
-  const productButton = event.target.closest('.product-open')
-  if (productButton) openProduct(productButton.dataset.productId)
-
-  const thumb = event.target.closest('[data-modal-image]')
-  if (thumb) {
-    document.querySelector('#modalMainImage').src = thumb.dataset.modalImage
-    document.querySelectorAll('[data-modal-image]').forEach(button => button.classList.remove('active'))
-    thumb.classList.add('active')
+  const start = () => {
+    window.clearInterval(timer)
+    timer = window.setInterval(() => {
+      index = (index + 1) % slides.length
+      carousel.scrollTo({
+        left: index * carousel.clientWidth,
+        behavior: 'smooth'
+      })
+    }, 2800)
   }
 
-  if (event.target.closest('[data-close-modal]')) closeProduct()
-
-  const navLink = event.target.closest('.mobile-nav a')
-  if (navLink) {
-    document.querySelectorAll('.mobile-nav a').forEach(link => link.classList.remove('active'))
-    navLink.classList.add('active')
-  }
+  carousel.addEventListener('pointerdown', () => window.clearInterval(timer))
+  carousel.addEventListener('pointerup', start)
+  carousel.addEventListener('touchend', start)
+  start()
 })
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeProduct()
+const revealTargets = document.querySelectorAll('.hero-section, .sale-strip, .shop-heading, .product-card, .about-section, footer')
+revealTargets.forEach(target => target.classList.add('reveal-ready'))
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return
+    entry.target.classList.remove('reveal-ready')
+    entry.target.classList.add('reveal-visible')
+    observer.unobserve(entry.target)
+  })
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+
+revealTargets.forEach(target => revealObserver.observe(target))
+
+document.querySelectorAll('.product-grid .card-image img').forEach((image) => {
+  const fitImage = () => {
+    image.classList.remove('image-zoom-out', 'image-zoom-in')
+    const ratio = image.naturalWidth / image.naturalHeight
+
+    if (image.naturalWidth > 0 && image.naturalWidth < 700) {
+      image.classList.add('image-zoom-in')
+    } else if (ratio > 1.15) {
+      image.classList.add('image-zoom-out')
+    } else if (ratio < 0.72) {
+      image.classList.add('image-zoom-in')
+    }
+  }
+
+  if (image.complete) fitImage()
+  else image.addEventListener('load', fitImage, { once: true })
 })
